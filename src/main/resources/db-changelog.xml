@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="1" author="student">
+        <createTable tableName="product">
+            <column name="id" type="SERIAL">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="price" type="DECIMAL(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quantity" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="category" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+
+        <createIndex tableName="product" indexName="idx_product_category">
+            <column name="category"/>
+        </createIndex>
+
+        <createIndex tableName="product" indexName="idx_product_name">
+            <column name="name"/>
+        </createIndex>
+    </changeSet>
+
+<!--    <changeSet id="2" author="student">-->
+<!--        <sql>-->
+<!--            CREATE OR REPLACE FUNCTION update_updated_at_column()-->
+<!--            RETURNS TRIGGER AS $$-->
+<!--            BEGIN-->
+<!--            NEW.updated_at = CURRENT_TIMESTAMP;-->
+<!--            RETURN NEW;-->
+<!--            END;-->
+<!--            $$ language 'plpgsql';-->
+<!--        </sql>-->
+
+<!--        <sql>-->
+<!--            CREATE TRIGGER update_product_updated_at BEFORE UPDATE ON product-->
+<!--            FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();-->
+<!--        </sql>-->
+<!--    </changeSet>-->
+</databaseChangeLog>
